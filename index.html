@@ -32,6 +32,7 @@
                   radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
     }
 
+    /* แอนิเมชันการ์ตูนขวดยา & ฟองอากาศ */
     @keyframes floatFlask {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
       50% { transform: translateY(-10px) rotate(2deg); }
@@ -55,15 +56,94 @@
       to { transform: rotate(360deg); }
     }
 
+    /* แอนิเมชันสำหรับป๊อปอัพ (Spring Pop & Draw Checkmark & Shimmer Button) */
+    @keyframes popBounceIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes drawCheck {
+      0% { stroke-dashoffset: 50; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes shakeAlert {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes toastSlideIn {
+      0% { opacity: 0; transform: translateX(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
     .animate-flask { animation: floatFlask 3.6s ease-in-out infinite; transform-origin: center; }
     .animate-liquid { animation: liquidSway 2.8s ease-in-out infinite; transform-origin: bottom; }
     .bubble-1 { animation: bubbleRise1 2.2s infinite ease-in; }
     .bubble-2 { animation: bubbleRise2 2.8s infinite ease-in 0.7s; }
     .bubble-3 { animation: bubbleRise1 2.5s infinite ease-in 1.4s; }
     .animate-orbit { animation: spinOrbit 12s linear infinite; transform-origin: center; }
+
+    .popup-card-anim { animation: popBounceIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .check-path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: drawCheck 0.45s ease-out 0.15s forwards; }
+    .shake-icon { animation: shakeAlert 0.55s ease-in-out; }
+    .toast-anim { animation: toastSlideIn 0.3s ease-out forwards; }
+
+    /* ปุ่มกดมีแสงวิ่งและยุบตัวเมื่อคลิก */
+    .btn-fancy {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-fancy:active { transform: scale(0.95); }
+    .btn-fancy::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: translateX(-100%);
+    }
+    .btn-fancy:hover::after {
+      animation: shimmerSweep 0.75s ease-in-out;
+    }
   </style>
 </head>
 <body class="text-slate-800 antialiased">
+
+  <!-- ======================================================================= -->
+  <!-- TOAST CONTAINER (แจ้งเตือนมุมขวาบนเวลาหยิบของใส่ตะกร้า)                  -->
+  <!-- ======================================================================= -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ======================================================================= -->
+  <!-- CUSTOM INTERACTIVE POP-UP MODAL (แทน alert / confirm / prompt ทั้งหมด)  -->
+  <!-- ======================================================================= -->
+  <div id="sciPopupOverlay" class="fixed inset-0 bg-slate-950/65 backdrop-blur-md hidden flex items-center justify-center p-4 z-[90]">
+    <div id="sciPopupCard" class="popup-card-anim bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center shadow-[0_25px_60px_-15px_rgba(0,0,0,0.45)] border border-slate-100 relative overflow-hidden">
+      <!-- แถบแสงสีด้านบนการ์ด -->
+      <div id="sciPopupTopBar" class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+      <!-- พื้นที่ไอคอนแอนิเมชัน -->
+      <div id="sciPopupIconWrap" class="w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg"></div>
+
+      <!-- หัวข้อและข้อความ -->
+      <h3 id="sciPopupTitle" class="text-xl font-bold text-slate-800 tracking-tight"></h3>
+      <p id="sciPopupMessage" class="text-sm text-slate-500 mt-2 leading-relaxed"></p>
+
+      <!-- ช่องกรอกข้อความ (แสดงเฉพาะโหมด Prompt) -->
+      <div id="sciPopupInputBox" class="hidden mt-4 text-left">
+        <input type="text" id="sciPopupInput" class="w-full border-2 border-indigo-200 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-sm focus:outline-none bg-slate-50 focus:bg-white transition" placeholder="พิมพ์ข้อความที่นี่...">
+      </div>
+
+      <!-- ปุ่มกดรับทราบ / ตกลงยืนยัน -->
+      <div id="sciPopupButtons" class="mt-6 flex gap-3 justify-center"></div>
+    </div>
+  </div>
 
   <!-- ======================================================================= -->
   <!-- 1. หน้าเข้าสู่ระบบ & ลงทะเบียน (AUTH SCREEN)                            -->
@@ -148,7 +228,7 @@
             <input type="password" id="loginPass" required placeholder="••••••••"
               class="w-full border border-slate-200 bg-slate-50 focus:bg-white rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
           </div>
-          <button type="submit" id="btnLogin" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:opacity-95 shadow-lg shadow-indigo-500/30 transition">
+          <button type="submit" id="btnLogin" class="btn-fancy w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 shadow-lg shadow-indigo-500/30">
             เข้าสู่ระบบห้องปฏิบัติการ 🚀
           </button>
         </form>
@@ -197,7 +277,7 @@
             </div>
           </div>
 
-          <button type="submit" id="btnRegister" class="w-full py-3 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 shadow-lg shadow-emerald-500/30 transition">
+          <button type="submit" id="btnRegister" class="btn-fancy w-full py-3 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/30">
             สร้างบัญชีผู้ใช้งาน ✨
           </button>
         </form>
@@ -339,7 +419,7 @@
               <circle cx="68" cy="85" r="2.5" fill="#ffffff" opacity="0.8"/>
             </g>
           </svg>
-          <button onclick="loadAllData()" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex items-center gap-1.5">
+          <button onclick="loadAllData(true)" class="btn-fancy bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-1.5">
             <span>🔄</span> รีเฟรช
           </button>
         </div>
@@ -368,7 +448,7 @@
         <div class="lg:col-span-7 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
           <div class="flex justify-between items-center border-b pb-3">
             <h3 class="font-bold text-lg text-slate-800">🛒 รายการอุปกรณ์ในตะกร้า</h3>
-            <button onclick="clearCart()" class="text-xs text-rose-500 hover:underline">ล้างตะกร้าทั้งหมด</button>
+            <button onclick="clearCart()" class="text-xs text-rose-500 hover:underline font-medium">ล้างตะกร้าทั้งหมด</button>
           </div>
           <div id="cartItemsList" class="space-y-3"></div>
         </div>
@@ -402,7 +482,7 @@
               <img id="cartBeforePreview" class="hidden w-full h-44 object-cover rounded-xl border mt-2">
             </div>
 
-            <button type="submit" id="btnSubmitCart" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 shadow-lg shadow-indigo-500/30 transition">
+            <button type="submit" id="btnSubmitCart" class="btn-fancy w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30">
               ยืนยันการยืมอุปกรณ์ทั้งหมด ✨
             </button>
           </form>
@@ -470,7 +550,6 @@
 
       <!-- VIEW 5: จัดการ (ADMIN ONLY) -->
       <section id="manageView" class="hidden space-y-6">
-        <!-- บัญชีรายการอุปกรณ์ชำรุด/รอซ่อม -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-200">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -481,7 +560,6 @@
           <div id="damageReportList" class="space-y-3"></div>
         </div>
 
-        <!-- เพิ่มอุปกรณ์ใหม่ -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
           <h3 class="font-bold text-lg text-indigo-800 mb-4">➕ เพิ่มอุปกรณ์วิทยาศาสตร์ใหม่เข้าคลัง</h3>
           <form onsubmit="handleAddEquipment(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
@@ -495,12 +573,11 @@
             <input type="text" id="newEqLoc" required placeholder="ตำแหน่งจัดเก็บ เช่น ตู้ A ชั้น 1" class="border border-slate-200 rounded-2xl px-4 py-2.5 text-sm">
             <div class="flex gap-2">
               <input type="number" id="newEqQty" min="1" required placeholder="จำนวน" class="w-24 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm">
-              <button type="submit" class="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl px-4 py-2.5 text-sm font-semibold shadow">เพิ่ม</button>
+              <button type="submit" class="btn-fancy flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl px-4 py-2.5 text-sm font-semibold shadow">เพิ่ม</button>
             </div>
           </form>
         </div>
 
-        <!-- ตารางสต็อกทั้งหมด -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
           <h3 class="font-bold text-lg text-slate-800 mb-4">📦 รายการอุปกรณ์ทั้งหมดในคลัง</h3>
           <div id="manageInventoryTable" class="overflow-x-auto"></div>
@@ -514,7 +591,7 @@
   <!-- MODAL 1: ส่งคืนอุปกรณ์ + ถ่ายรูปหลังใช้งาน                             -->
   <!-- ======================================================================= -->
   <div id="returnModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+    <div class="popup-card-anim bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg">📦 แจ้งคืน & บันทึกรูปหลังใช้งาน</h3>
         <button onclick="closeModal('returnModal')" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
@@ -529,8 +606,8 @@
           <img id="afterPreview" class="hidden w-full h-44 object-cover rounded-xl border mt-2">
         </div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('returnModal')" class="px-4 py-2.5 bg-slate-100 rounded-2xl text-sm">ยกเลิก</button>
-          <button type="submit" id="btnSubmitReturn" class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl text-sm font-semibold shadow">ยืนยันการส่งคืน</button>
+          <button type="button" onclick="closeModal('returnModal')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-2xl text-sm font-medium transition">ยกเลิก</button>
+          <button type="submit" id="btnSubmitReturn" class="btn-fancy px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl text-sm font-semibold shadow">ยืนยันการส่งคืน</button>
         </div>
       </form>
     </div>
@@ -540,7 +617,7 @@
   <!-- MODAL 2: แจ้งอุปกรณ์ชำรุด (ADMIN DAMAGE REPORT MODAL)                    -->
   <!-- ======================================================================= -->
   <div id="damageModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-rose-200">
+    <div class="popup-card-anim bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-rose-200">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg text-rose-600 flex items-center gap-2">⚠️ บันทึกแจ้งอุปกรณ์ชำรุด</h3>
         <button onclick="closeModal('damageModal')" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
@@ -566,8 +643,8 @@
         </div>
 
         <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeModal('damageModal')" class="px-4 py-2.5 bg-slate-100 rounded-2xl text-sm">ยกเลิก</button>
-          <button type="submit" id="btnSubmitDamage" class="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-2xl text-sm font-semibold shadow">
+          <button type="button" onclick="closeModal('damageModal')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-2xl text-sm font-medium transition">ยกเลิก</button>
+          <button type="submit" id="btnSubmitDamage" class="btn-fancy px-5 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-2xl text-sm font-semibold shadow">
             บันทึกแจ้งชำรุด
           </button>
         </div>
@@ -579,7 +656,7 @@
   <!-- MODAL 3: ระบบ PIN ล็อกหน้าจอ                                            -->
   <!-- ======================================================================= -->
   <div id="pinModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
+    <div class="popup-card-anim bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 mx-auto rounded-2xl logo-glow flex items-center justify-center text-white text-2xl font-bold">🔐</div>
       <div>
         <h3 class="font-bold text-lg text-slate-800">ระบบล็อกหน้าจอ PIN</h3>
@@ -589,8 +666,8 @@
         <input type="password" id="pinInput" maxlength="4" pattern="\d{4}" required placeholder="••••"
           class="w-full text-center text-2xl tracking-[0.6em] font-bold border border-slate-300 rounded-2xl py-3 focus:ring-2 focus:ring-indigo-500">
         <div class="flex gap-2">
-          <button type="button" onclick="closeModal('pinModal')" class="flex-1 py-2.5 bg-slate-100 rounded-2xl text-xs font-semibold">ปิด</button>
-          <button type="submit" class="flex-1 py-2.5 bg-indigo-600 text-white rounded-2xl text-xs font-semibold">ปลดล็อก</button>
+          <button type="button" onclick="closeModal('pinModal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-2xl text-xs font-semibold transition">ปิด</button>
+          <button type="submit" class="btn-fancy flex-1 py-2.5 bg-indigo-600 text-white rounded-2xl text-xs font-semibold">ปลดล็อก</button>
         </div>
       </form>
     </div>
@@ -610,6 +687,179 @@
     let cart = [];
     let selectedCategory = "ALL";
 
+    // =========================================================================
+    // CUSTOM POP-UP ENGINE (แจ้งเตือน / ยืนยัน / กรอกข้อความ / Toast)
+    // =========================================================================
+    function showSciAlert(type, title, message, btnText = "รับทราบ ✨") {
+      return new Promise(resolve => {
+        const overlay = document.getElementById("sciPopupOverlay");
+        const card = document.getElementById("sciPopupCard");
+        const topBar = document.getElementById("sciPopupTopBar");
+        const iconWrap = document.getElementById("sciPopupIconWrap");
+        const titleEl = document.getElementById("sciPopupTitle");
+        const msgEl = document.getElementById("sciPopupMessage");
+        const inputBox = document.getElementById("sciPopupInputBox");
+        const btnBox = document.getElementById("sciPopupButtons");
+
+        // รีเซ็ต Animation ทุกครั้งที่เปิด
+        card.classList.remove("popup-card-anim");
+        void card.offsetWidth;
+        card.classList.add("popup-card-anim");
+
+        inputBox.classList.add("hidden");
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+
+        if (type === "success") {
+          topBar.className = "absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500";
+          iconWrap.className = "w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg shadow-emerald-500/30 bg-gradient-to-br from-emerald-400 to-teal-600 text-white";
+          iconWrap.innerHTML = `
+            <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+              <path class="check-path" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>`;
+          btnBox.innerHTML = `
+            <button id="sciPopOkBtn" class="btn-fancy w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/30">
+              ${btnText}
+            </button>`;
+        } else if (type === "warning") {
+          topBar.className = "absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500";
+          iconWrap.className = "shake-icon w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg shadow-amber-500/30 bg-gradient-to-br from-amber-400 to-orange-500 text-white";
+          iconWrap.innerHTML = `<span class="text-4xl">⚠️</span>`;
+          btnBox.innerHTML = `
+            <button id="sciPopOkBtn" class="btn-fancy w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/30">
+              ${btnText}
+            </button>`;
+        } else {
+          topBar.className = "absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600";
+          iconWrap.className = "shake-icon w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg shadow-rose-500/30 bg-gradient-to-br from-rose-500 to-pink-600 text-white";
+          iconWrap.innerHTML = `
+            <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>`;
+          btnBox.innerHTML = `
+            <button id="sciPopOkBtn" class="btn-fancy w-full py-3.5 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-rose-500 to-pink-600 shadow-lg shadow-rose-500/30">
+              ${btnText}
+            </button>`;
+        }
+
+        overlay.classList.remove("hidden");
+        const okBtn = document.getElementById("sciPopOkBtn");
+        okBtn.focus();
+        okBtn.onclick = () => {
+          overlay.classList.add("hidden");
+          resolve(true);
+        };
+      });
+    }
+
+    function showSciConfirm(title, message, confirmText = "ตกลงยืนยัน ✅", cancelText = "ยกเลิก") {
+      return new Promise(resolve => {
+        const overlay = document.getElementById("sciPopupOverlay");
+        const card = document.getElementById("sciPopupCard");
+        const topBar = document.getElementById("sciPopupTopBar");
+        const iconWrap = document.getElementById("sciPopupIconWrap");
+        const titleEl = document.getElementById("sciPopupTitle");
+        const msgEl = document.getElementById("sciPopupMessage");
+        const inputBox = document.getElementById("sciPopupInputBox");
+        const btnBox = document.getElementById("sciPopupButtons");
+
+        card.classList.remove("popup-card-anim");
+        void card.offsetWidth;
+        card.classList.add("popup-card-anim");
+
+        inputBox.classList.add("hidden");
+        topBar.className = "absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500";
+        iconWrap.className = "w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg shadow-indigo-500/30 bg-gradient-to-br from-indigo-500 to-purple-600 text-white";
+        iconWrap.innerHTML = `<span class="text-4xl animate-bounce">🧪</span>`;
+
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+
+        btnBox.innerHTML = `
+          <button id="sciPopCancelBtn" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm transition">
+            ${cancelText}
+          </button>
+          <button id="sciPopConfirmBtn" class="btn-fancy flex-1 py-3 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30">
+            ${confirmText}
+          </button>`;
+
+        overlay.classList.remove("hidden");
+        document.getElementById("sciPopCancelBtn").onclick = () => {
+          overlay.classList.add("hidden");
+          resolve(false);
+        };
+        document.getElementById("sciPopConfirmBtn").onclick = () => {
+          overlay.classList.add("hidden");
+          resolve(true);
+        };
+      });
+    }
+
+    function showSciPrompt(title, message, defaultValue = "", placeholder = "ระบุข้อความ...", confirmText = "บันทึกข้อมูล ✨") {
+      return new Promise(resolve => {
+        const overlay = document.getElementById("sciPopupOverlay");
+        const card = document.getElementById("sciPopupCard");
+        const topBar = document.getElementById("sciPopupTopBar");
+        const iconWrap = document.getElementById("sciPopupIconWrap");
+        const titleEl = document.getElementById("sciPopupTitle");
+        const msgEl = document.getElementById("sciPopupMessage");
+        const inputBox = document.getElementById("sciPopupInputBox");
+        const inputEl = document.getElementById("sciPopupInput");
+        const btnBox = document.getElementById("sciPopupButtons");
+
+        card.classList.remove("popup-card-anim");
+        void card.offsetWidth;
+        card.classList.add("popup-card-anim");
+
+        topBar.className = "absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600";
+        iconWrap.className = "w-20 h-20 mx-auto mt-2 mb-4 rounded-3xl flex items-center justify-center shadow-lg shadow-blue-500/30 bg-gradient-to-br from-blue-500 to-indigo-600 text-white";
+        iconWrap.innerHTML = `<span class="text-4xl">📝</span>`;
+
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+        inputBox.classList.remove("hidden");
+        inputEl.value = defaultValue;
+        inputEl.placeholder = placeholder;
+
+        btnBox.innerHTML = `
+          <button id="sciPopCancelBtn" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm transition">
+            ยกเลิก
+          </button>
+          <button id="sciPopConfirmBtn" class="btn-fancy flex-1 py-3 rounded-2xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30">
+            ${confirmText}
+          </button>`;
+
+        overlay.classList.remove("hidden");
+        setTimeout(() => inputEl.focus(), 50);
+
+        document.getElementById("sciPopCancelBtn").onclick = () => {
+          overlay.classList.add("hidden");
+          resolve(null);
+        };
+        document.getElementById("sciPopConfirmBtn").onclick = () => {
+          overlay.classList.add("hidden");
+          resolve(inputEl.value);
+        };
+      });
+    }
+
+    function showSciToast(message, icon = "🛒") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast-anim pointer-events-auto bg-slate-900/90 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 text-xs font-medium";
+      toast.innerHTML = `<span class="text-base">${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(30px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // APP LOGIC
+    // =========================================================================
     const STATUS_BADGE = {
       Pending_Approval: { label: "⏳ รออนุมัติ", cls: "bg-amber-100 text-amber-800" },
       Approved_InUse: { label: "🔬 กำลังใช้งาน", cls: "bg-blue-100 text-blue-800" },
@@ -671,10 +921,12 @@
       });
 
       btn.disabled = false; btn.innerText = "สร้างบัญชีผู้ใช้งาน ✨";
-      alert(res.message);
       if (res.status === "success") {
+        await showSciAlert("success", "ลงทะเบียนสำเร็จ!", res.message, "ไปหน้าเข้าสู่ระบบ 🚀");
         document.getElementById("registerForm").reset();
         switchAuthTab("login");
+      } else {
+        await showSciAlert("error", "ลงทะเบียนไม่สำเร็จ", res.message, "รับทราบ");
       }
     }
 
@@ -693,13 +945,16 @@
       if (res.status === "success") {
         currentUser = res.user;
         sessionStorage.setItem("scilab_user", JSON.stringify(currentUser));
+        showSciToast(`ยินดีต้อนรับ ${currentUser.fullName}`, "👋");
         initWorkspace();
       } else {
-        alert(res.message);
+        await showSciAlert("error", "เข้าสู่ระบบไม่สำเร็จ", res.message, "ลองใหม่อีกครั้ง");
       }
     }
 
-    function logout() {
+    async function logout() {
+      const ok = await showSciConfirm("ออกจากระบบ?", "คุณต้องการออกจากระบบห้องปฏิบัติการใช่หรือไม่", "ออกจากระบบ", "อยู่ต่อ");
+      if (!ok) return;
       currentUser = null;
       cart = [];
       sessionStorage.removeItem("scilab_user");
@@ -752,7 +1007,7 @@
       document.getElementById("appSidebar").classList.toggle("-translate-x-full");
     }
 
-    async function loadAllData() {
+    async function loadAllData(showNotice = false) {
       const res = await callGAS({ action: "getData", userId: currentUser.userId, role: currentUser.role });
       if (res.status !== "success") return;
 
@@ -768,6 +1023,7 @@
         renderManageInventory();
         renderDamageReports();
       }
+      if (showNotice) showSciToast("อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว", "✅");
     }
 
     function setCatFilter(cat) {
@@ -813,7 +1069,7 @@
             </div>
 
             <button onclick='addToCart(${JSON.stringify(item)})' ${item.AvailableQty <= 0 ? "disabled" : ""}
-              class="mt-5 w-full py-2.5 rounded-2xl text-xs font-bold text-white transition flex items-center justify-center gap-2 ${item.AvailableQty > 0 ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 shadow-md shadow-indigo-500/20' : 'bg-slate-300 cursor-not-allowed'}">
+              class="btn-fancy mt-5 w-full py-2.5 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 ${item.AvailableQty > 0 ? 'bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md shadow-indigo-500/20' : 'bg-slate-300 cursor-not-allowed'}">
               <span>🛒</span> ${item.AvailableQty > 0 ? "เพิ่มลงตะกร้า" : "อุปกรณ์หมด"}
             </button>
           </div>
@@ -824,10 +1080,16 @@
     function addToCart(item) {
       const existing = cart.find(c => c.ItemID === item.ItemID);
       if (existing) {
-        if (existing.qty < item.AvailableQty) existing.qty += 1;
-        else { alert("เลือกครบจำนวนคงเหลือสูงสุดในคลังแล้ว"); return; }
+        if (existing.qty < item.AvailableQty) {
+          existing.qty += 1;
+          showSciToast(`เพิ่ม "${item.Name}" เป็น ${existing.qty} ชิ้นแล้ว`, "🛒");
+        } else {
+          showSciAlert("warning", "ถึงจำนวนสูงสุดในคลัง", `อุปกรณ์ "${item.Name}" มีให้ยืมสูงสุด ${item.AvailableQty} ชิ้นครับ`, "รับทราบ");
+          return;
+        }
       } else {
         cart.push({ ...item, qty: 1 });
+        showSciToast(`เพิ่ม "${item.Name}" ลงตะกร้าแล้ว`, "✨");
       }
       updateCartUI();
     }
@@ -841,7 +1103,15 @@
       updateCartUI();
     }
 
-    function clearCart() { cart = []; updateCartUI(); }
+    async function clearCart() {
+      if (!cart.length) return;
+      const ok = await showSciConfirm("ล้างตะกร้าทั้งหมด?", "ต้องการนำอุปกรณ์ทั้งหมดออกจากตะกร้าใช่หรือไม่", "ล้างตะกร้า", "ยกเลิก");
+      if (ok) {
+        cart = [];
+        updateCartUI();
+        showSciToast("ล้างรายการในตะกร้าแล้ว", "🗑️");
+      }
+    }
 
     function updateCartUI() {
       const badge = document.getElementById("cartBadge");
@@ -862,9 +1132,9 @@
             <p class="text-xs text-slate-500">${item.Category} • คงเหลือ ${item.AvailableQty} ชิ้น</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="updateCartQty('${item.ItemID}', -1)" class="w-8 h-8 rounded-xl bg-white border font-bold hover:bg-slate-100">-</button>
+            <button onclick="updateCartQty('${item.ItemID}', -1)" class="w-8 h-8 rounded-xl bg-white border font-bold hover:bg-slate-100 active:scale-90 transition">-</button>
             <span class="w-7 text-center font-bold text-sm">${item.qty}</span>
-            <button onclick="updateCartQty('${item.ItemID}', 1)" class="w-8 h-8 rounded-xl bg-white border font-bold hover:bg-slate-100">+</button>
+            <button onclick="updateCartQty('${item.ItemID}', 1)" class="w-8 h-8 rounded-xl bg-white border font-bold hover:bg-slate-100 active:scale-90 transition">+</button>
           </div>
         </div>
       `).join("");
@@ -898,7 +1168,10 @@
 
     async function submitCartBorrow(e) {
       e.preventDefault();
-      if (!cart.length) { alert("กรุณาเลือกอุปกรณ์ใส่ตะกร้าก่อนอย่างน้อย 1 รายการ"); return; }
+      if (!cart.length) {
+        await showSciAlert("warning", "ตะกร้ายังว่างอยู่", "กรุณาเลือกอุปกรณ์วิทยาศาสตร์ใส่ตะกร้าก่อนอย่างน้อย 1 รายการครับ", "ไปเลือกอุปกรณ์");
+        return;
+      }
 
       const btn = document.getElementById("btnSubmitCart");
       btn.disabled = true; btn.innerText = "กำลังอัปโหลดรูปก่อนใช้งาน...";
@@ -919,8 +1192,8 @@
       });
 
       btn.disabled = false; btn.innerText = "ยืนยันการยืมอุปกรณ์ทั้งหมด ✨";
-      alert(res.message);
       if (res.status === "success") {
+        await showSciAlert("success", "บันทึกคำขอยืมเรียบร้อย!", res.message, "รับทราบ ✨");
         cart = [];
         document.getElementById("cartNote").value = "";
         document.getElementById("cartBeforePhoto").value = "";
@@ -928,6 +1201,8 @@
         updateCartUI();
         loadAllData();
         switchView("inspectView");
+      } else {
+        await showSciAlert("error", "เกิดข้อผิดพลาด", res.message, "รับทราบ");
       }
     }
 
@@ -949,7 +1224,7 @@
               </div>
             </div>
             ${l.Status === "Approved_InUse" ? `
-              <button onclick="openReturnModal('${l.LogID}')" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-2xl text-xs font-semibold shadow">
+              <button onclick="openReturnModal('${l.LogID}')" class="btn-fancy bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-2xl text-xs font-semibold shadow">
                 📸 แจ้งคืน + รูปหลังใช้
               </button>` : ""}
           </div>
@@ -985,13 +1260,12 @@
               <a href="${l.BeforeImgURL}" target="_blank" class="inline-block text-xs text-blue-600 font-semibold underline">📷 เปิดดูรูปก่อนใช้งาน</a>
             </div>
             <div class="flex gap-2">
-              <button onclick="adminApprove('${l.LogID}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">✅ อนุมัติ</button>
-              <button onclick="adminReject('${l.LogID}')" class="bg-rose-500 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">❌ ปฏิเสธ</button>
+              <button onclick="adminApprove('${l.LogID}')" class="btn-fancy bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">✅ อนุมัติ</button>
+              <button onclick="adminReject('${l.LogID}')" class="btn-fancy bg-rose-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">❌ ปฏิเสธ</button>
             </div>
           </div>
         `).join("") : `<p class="text-sm text-slate-400">ไม่มีคำขอรออนุมัติ</p>`;
 
-        // เพิ่มปุ่ม "⚠️ แจ้งชำรุด" คู่กับปุ่ม "🛡️ ยืนยันรับคืน"
         document.getElementById("adminPendingVerify").innerHTML = pendingVer.length ? pendingVer.map(l => `
           <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div class="space-y-1">
@@ -1002,10 +1276,10 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="adminVerifyReturn('${l.LogID}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
+              <button onclick="adminVerifyReturn('${l.LogID}')" class="btn-fancy bg-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
                 🛡️ สภาพสมบูรณ์ / รับคืน
               </button>
-              <button onclick='openDamageModal(${JSON.stringify(l)})' class="bg-rose-500 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
+              <button onclick='openDamageModal(${JSON.stringify(l)})' class="btn-fancy bg-rose-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
                 ⚠️ แจ้งอุปกรณ์ชำรุด
               </button>
             </div>
@@ -1035,12 +1309,15 @@
       });
 
       btn.disabled = false; btn.innerText = "ยืนยันการส่งคืน";
-      alert(res.message);
       closeModal("returnModal");
-      loadAllData();
+      if (res.status === "success") {
+        await showSciAlert("success", "บันทึกการส่งคืนสำเร็จ!", res.message, "รับทราบ ✨");
+        loadAllData();
+      } else {
+        await showSciAlert("error", "ส่งคืนไม่สำเร็จ", res.message, "รับทราบ");
+      }
     }
 
-    // --- ระบบแจ้งอุปกรณ์ชำรุด (Damage Modal & Resolve) ---
     function openDamageModal(log) {
       document.getElementById("dmgLogId").value = log.LogID;
       document.getElementById("dmgItemInfo").innerText = `${log.ItemName} (ยืมไปทั้งหมด ${log.Qty} ชิ้น)`;
@@ -1065,10 +1342,12 @@
       });
 
       btn.disabled = false; btn.innerText = "บันทึกแจ้งชำรุด";
-      alert(res.message);
       if (res.status === "success") {
         closeModal("damageModal");
+        await showSciAlert("warning", "บันทึกแจ้งอุปกรณ์ชำรุดแล้ว", res.message, "รับทราบ");
         loadAllData();
+      } else {
+        await showSciAlert("error", "บันทึกไม่สำเร็จ", res.message, "รับทราบ");
       }
     }
 
@@ -1098,7 +1377,7 @@
               </div>
             </div>
             ${isPending ? `
-              <button onclick="resolveDamage('${d.DamageID}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shrink-0 shadow">
+              <button onclick="resolveDamage('${d.DamageID}')" class="btn-fancy bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shrink-0 shadow">
                 🔧 ซ่อมเสร็จ / คืนเข้าคลัง
               </button>` : ""}
           </div>
@@ -1107,32 +1386,58 @@
     }
 
     async function resolveDamage(damageId) {
-      if (!confirm("ยืนยันว่าซ่อมแซมหรือจัดซื้อทดแทนเรียบร้อยแล้ว และต้องการบวกจำนวนกลับเข้าคลัง?")) return;
+      const ok = await showSciConfirm(
+        "ยืนยันซ่อมแซมเสร็จสิ้น?",
+        "ต้องการบวกจำนวนอุปกรณ์นี้กลับเข้าคลังพร้อมให้ยืมใช่หรือไม่",
+        "ตกลงคืนเข้าคลัง ✅"
+      );
+      if (!ok) return;
       const res = await callGAS({ action: "resolveDamage", damageId });
-      alert(res.message);
+      await showSciAlert("success", "อัปเดตคลังสำเร็จ!", res.message, "รับทราบ ✨");
       loadAllData();
     }
 
     async function adminApprove(logId) {
-      if (!confirm("ยืนยันอนุมัติคำขอยืมรายการนี้?")) return;
+      const ok = await showSciConfirm(
+        "อนุมัติคำขอยืมอุปกรณ์?",
+        "ระบบจะทำการตัดยอดอุปกรณ์คงเหลือในคลังทันทีที่กดยืนยัน",
+        "ตกลงอนุมัติ ✅"
+      );
+      if (!ok) return;
       const res = await callGAS({ action: "approveBorrow", logId });
-      alert(res.message);
-      loadAllData();
+      if (res.status === "success") {
+        await showSciAlert("success", "อนุมัติคำขอเรียบร้อย!", res.message, "รับทราบ ✨");
+        loadAllData();
+      } else {
+        await showSciAlert("error", "ไม่สามารถอนุมัติได้", res.message, "รับทราบ");
+      }
     }
 
     async function adminReject(logId) {
-      const reason = prompt("ระบุเหตุผลที่ไม่อนุมัติ:");
+      const reason = await showSciPrompt(
+        "ปฏิเสธคำขอยืมอุปกรณ์",
+        "กรุณาระบุเหตุผลที่ไม่อนุมัติเพื่อให้ผู้ขอเบิกทราบ",
+        "",
+        "เช่น รูปถ่ายก่อนใช้งานไม่ชัดเจน / อุปกรณ์อยู่ระหว่างตรวจเช็ก",
+        "ยืนยันปฏิเสธ ❌"
+      );
       if (reason === null) return;
       const res = await callGAS({ action: "rejectBorrow", logId, adminNote: reason });
-      alert(res.message);
+      await showSciAlert("warning", "ปฏิเสธคำขอเรียบร้อย", res.message, "รับทราบ");
       loadAllData();
     }
 
     async function adminVerifyReturn(logId) {
-      const note = prompt("ผลการตรวจสภาพอุปกรณ์:", "สภาพสมบูรณ์ครบถ้วน");
+      const note = await showSciPrompt(
+        "ยืนยันตรวจรับคืนอุปกรณ์",
+        "บันทึกผลการตรวจสอบสภาพอุปกรณ์ (สามารถแก้ไขข้อความด้านล่างได้)",
+        "สภาพสมบูรณ์ครบถ้วน",
+        "หมายเหตุการตรวจรับ...",
+        "ตกลงรับคืน 🛡️"
+      );
       if (note === null) return;
       const res = await callGAS({ action: "verifyReturn", logId, adminNote: note });
-      alert(res.message);
+      await showSciAlert("success", "ตรวจรับคืนสมบูรณ์!", res.message, "รับทราบ ✨");
       loadAllData();
     }
 
@@ -1200,7 +1505,7 @@
         location: document.getElementById("newEqLoc").value,
         totalQty: document.getElementById("newEqQty").value
       });
-      alert(res.message);
+      await showSciAlert("success", "เพิ่มอุปกรณ์ใหม่สำเร็จ!", res.message, "รับทราบ ✨");
       e.target.reset();
       loadAllData();
     }
@@ -1219,9 +1524,9 @@
         sessionStorage.setItem("scilab_user", JSON.stringify(currentUser));
         closeModal("pinModal");
         initWorkspace();
-        alert("สลับ/ปลดล็อกสิทธิ์เป็น: " + currentUser.fullName);
+        await showSciAlert("success", "ปลดล็อกสิทธิ์สำเร็จ!", `เข้าใช้งานในชื่อ: ${currentUser.fullName}`, "เข้าใช้งาน 🚀");
       } else {
-        alert(res.message);
+        await showSciAlert("error", "รหัส PIN ไม่ถูกต้อง", res.message, "ลองใหม่");
       }
     }
 
@@ -1265,7 +1570,7 @@
         });
         return await response.json();
       } catch (err) {
-        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบ Web App URL (/exec): " + err.message);
+        await showSciAlert("error", "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", "กรุณาตรวจสอบ Web App URL (/exec) จากบัญชี @gmail.com: " + err.message, "รับทราบ");
         return { status: "error", message: err.message };
       }
     }
