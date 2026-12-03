@@ -14,32 +14,24 @@
     }
     .hidden { display: none !important; }
 
-    /* Sidebar Gradient ตามต้นแบบ */
     .sidebar-gradient {
       background: linear-gradient(180deg, #191654 0%, #24124d 52%, #132a5e 100%);
     }
-
-    /* ปุ่มเมนู Active เรืองแสงสีม่วง-น้ำเงิน */
     .nav-item-active {
       background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
       box-shadow: 0 10px 25px -4px rgba(99, 102, 241, 0.55);
       color: #ffffff !important;
     }
-
-    /* โลโก้ขวดทดลองเรืองแสงสีชมพู-ส้ม */
     .logo-glow {
       background: linear-gradient(135deg, #ff5e7e 0%, #ff9966 100%);
       box-shadow: 0 8px 20px -3px rgba(255, 94, 126, 0.6);
     }
-
-    /* พื้นหลังหน้า Login แบบ Vibrant Glassmorphism */
     .auth-bg {
       background: radial-gradient(circle at 15% 20%, #4f46e5 0%, transparent 45%),
                   radial-gradient(circle at 85% 80%, #ec4899 0%, transparent 45%),
                   radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
     }
 
-    /* อนิเมชันการ์ตูนขวดยาขยับ & ฟองอากาศลอย */
     @keyframes floatFlask {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
       50% { transform: translateY(-10px) rotate(2deg); }
@@ -69,21 +61,17 @@
     .bubble-2 { animation: bubbleRise2 2.8s infinite ease-in 0.7s; }
     .bubble-3 { animation: bubbleRise1 2.5s infinite ease-in 1.4s; }
     .animate-orbit { animation: spinOrbit 12s linear infinite; transform-origin: center; }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
   </style>
 </head>
 <body class="text-slate-800 antialiased">
 
   <!-- ======================================================================= -->
-  <!-- 1. หน้าเข้าสู่ระบบ & ลงทะเบียน (AUTH SCREEN WITH ANIMATED POTION ART)    -->
+  <!-- 1. หน้าเข้าสู่ระบบ & ลงทะเบียน (AUTH SCREEN)                            -->
   <!-- ======================================================================= -->
   <div id="authSection" class="auth-bg min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-4xl bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
 
-      <!-- ฝั่งซ้าย: การ์ตูนขวดยาเคลื่อนไหว & แนะนำระบบ -->
+      <!-- การ์ตูนขวดยาขยับได้ -->
       <div class="md:col-span-5 p-8 text-white flex flex-col justify-between bg-gradient-to-br from-indigo-600/40 via-purple-600/30 to-pink-600/40 relative overflow-hidden">
         <div class="flex items-center gap-3 z-10">
           <div class="logo-glow w-11 h-11 rounded-2xl flex items-center justify-center">
@@ -97,39 +85,27 @@
           </div>
         </div>
 
-        <!-- การ์ตูน SVG ขวดน้ำยาวิทยาศาสตร์ขยับได้ + ฟองอากาศปุดๆ -->
         <div class="my-6 flex flex-col items-center justify-center z-10">
           <svg class="w-48 h-48 animate-flask drop-shadow-[0_15px_25px_rgba(236,72,153,0.45)]" viewBox="0 0 200 200">
-            <!-- วงโคจรอะตอมหมุนรอบขวด -->
             <g class="animate-orbit" opacity="0.45">
               <ellipse cx="100" cy="115" rx="78" ry="26" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
               <circle cx="178" cy="115" r="5" fill="#38bdf8"/>
               <circle cx="22" cy="115" r="4" fill="#f472b6"/>
             </g>
-
-            <!-- ฟองอากาศลอยขึ้นจากปากขวด -->
             <circle class="bubble-1" cx="95" cy="45" r="5" fill="#67e8f9"/>
             <circle class="bubble-2" cx="108" cy="40" r="7" fill="#f472b6"/>
             <circle class="bubble-3" cx="100" cy="50" r="4" fill="#fde047"/>
-
-            <!-- ตัวขวดรูปชมพู่ (Erlenmeyer Flask) -->
             <path d="M82 52 H118 V62 H112 V88 L148 152 C153 161 146 172 136 172 H64 C54 172 47 161 52 152 L88 88 V62 H82 Z"
                   fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
-
-            <!-- น้ำยาเรืองแสงสีชมพู-ม่วง-ฟ้าขยับได้ -->
             <g class="animate-liquid">
               <path d="M63 142 Q85 134 100 142 T137 142 L144 154 C147 160 142 167 135 167 H65 C58 167 53 160 56 154 Z"
                     fill="url(#potionGrad)"/>
-              <!-- ฟองในน้ำยา -->
               <circle cx="82" cy="155" r="3.5" fill="#ffffff" opacity="0.7"/>
               <circle cx="115" cy="152" r="4.5" fill="#ffffff" opacity="0.6"/>
               <circle cx="98" cy="160" r="2.5" fill="#fde047" opacity="0.9"/>
             </g>
-
-            <!-- ขีดวัดปริมาตร -->
             <line x1="88" y1="115" x2="98" y2="115" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
             <line x1="83" y1="128" x2="95" y2="128" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-
             <defs>
               <linearGradient id="potionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#ec4899"/>
@@ -150,7 +126,7 @@
         </div>
       </div>
 
-      <!-- ฝั่งขวา: ฟอร์มเข้าสู่ระบบ & ลงทะเบียน (RBAC) -->
+      <!-- ฟอร์มเข้าสู่ระบบ & ลงทะเบียน -->
       <div class="md:col-span-7 bg-white p-7 sm:p-9 flex flex-col justify-center">
         <div class="flex gap-2 p-1 bg-slate-100 rounded-2xl mb-6">
           <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">
@@ -161,7 +137,6 @@
           </button>
         </div>
 
-        <!-- ฟอร์มเข้าสู่ระบบ -->
         <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">รหัสนักเรียน / ชื่อผู้ใช้ / อีเมล</label>
@@ -178,7 +153,6 @@
           </button>
         </form>
 
-        <!-- ฟอร์มลงทะเบียน RBAC -->
         <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกสิทธิ์ผู้ใช้งาน (RBAC Role)</label>
@@ -232,16 +206,14 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 2. หน้าหลักหลังเข้าสู่ระบบ (MODERN SIDEBAR + WORKSPACE)                 -->
+  <!-- 2. หน้าหลักหลังเข้าสู่ระบบ (SIDEBAR + WORKSPACE)                        -->
   <!-- ======================================================================= -->
   <div id="dashboardSection" class="hidden min-h-screen flex flex-col md:flex-row">
 
     <!-- Mobile Top Header -->
     <div class="md:hidden sidebar-gradient text-white px-4 py-3 flex justify-between items-center sticky top-0 z-40 shadow-md">
       <div class="flex items-center gap-2.5">
-        <div class="logo-glow w-9 h-9 rounded-xl flex items-center justify-center">
-          <span class="text-lg">🧪</span>
-        </div>
+        <div class="logo-glow w-9 h-9 rounded-xl flex items-center justify-center"><span class="text-lg">🧪</span></div>
         <div>
           <p class="font-bold text-sm leading-none">Science Lab</p>
           <p class="text-[11px] text-indigo-200">ยืม-คืนอุปกรณ์</p>
@@ -254,14 +226,12 @@
       </button>
     </div>
 
-    <!-- SIDEBAR (ถอดแบบจากภาพต้นแบบ พร้อมการ์ตูนขวดยาขยับได้) -->
+    <!-- SIDEBAR -->
     <aside id="appSidebar" class="sidebar-gradient text-white w-72 shrink-0 flex flex-col justify-between p-5 fixed md:sticky top-0 left-0 h-screen z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-2xl">
       <div>
-        <!-- โลโก้ด้านบน + ขวดยาขยับได้ -->
         <div class="flex items-center justify-between mb-9 pt-1">
           <div class="flex items-center gap-3.5">
             <div class="logo-glow w-12 h-12 rounded-2xl flex items-center justify-center relative">
-              <!-- Mini Animated Flask SVG -->
               <svg class="w-7 h-7 animate-flask" viewBox="0 0 36 36">
                 <circle class="bubble-1" cx="17" cy="9" r="2" fill="#fde047"/>
                 <circle class="bubble-2" cx="21" cy="7" r="1.5" fill="#67e8f9"/>
@@ -279,9 +249,7 @@
           <button onclick="toggleMobileSidebar()" class="md:hidden text-indigo-200 hover:text-white text-xl">&times;</button>
         </div>
 
-        <!-- 5 เมนูหลักตามภาพ -->
         <nav class="space-y-2.5">
-          <!-- 1. อุปกรณ์ -->
           <button id="nav-equipmentView" onclick="switchView('equipmentView')"
             class="nav-btn nav-item-active w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -290,7 +258,6 @@
             <span>อุปกรณ์</span>
           </button>
 
-          <!-- 2. ตะกร้า -->
           <button id="nav-cartView" onclick="switchView('cartView')"
             class="nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
             <div class="flex items-center gap-4">
@@ -302,7 +269,6 @@
             <span id="cartBadge" class="hidden bg-pink-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">0</span>
           </button>
 
-          <!-- 3. ตรวจสอบ (Admin: อนุมัติ & ตรวจรับคืน / User: ส่งคืน & ติดตามสถานะ) -->
           <button id="nav-inspectView" onclick="switchView('inspectView')"
             class="nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
             <div class="flex items-center gap-4">
@@ -314,7 +280,6 @@
             <span id="inspectBadge" class="hidden bg-amber-400 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full shadow">0</span>
           </button>
 
-          <!-- 4. ประวัติ -->
           <button id="nav-historyView" onclick="switchView('historyView')"
             class="nav-btn w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -323,61 +288,49 @@
             <span>ประวัติ</span>
           </button>
 
-          <!-- 5. จัดการ (แสดงเฉพาะผู้ดูแลระบบ Admin) -->
           <button id="nav-manageView" onclick="switchView('manageView')"
-            class="nav-btn hidden w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span>จัดการ</span>
+            class="nav-btn hidden w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-indigo-100/80 hover:bg-white/10 hover:text-white font-medium text-sm transition">
+            <div class="flex items-center gap-4">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>จัดการ</span>
+            </div>
+            <span id="damageBadge" class="hidden bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">0</span>
           </button>
         </nav>
       </div>
 
-      <!-- แถบโปรไฟล์ด้านล่าง + ปุ่ม PIN และ ออก -->
       <div class="pt-4 border-t border-white/15 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="sidebarAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-white shadow-md shrink-0">
-            ผ
-          </div>
+          <div id="sidebarAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-white shadow-md shrink-0">ผ</div>
           <div class="min-w-0">
             <p id="sidebarUserName" class="text-sm font-semibold text-white truncate">ผู้ดูแลระบบ</p>
             <p id="sidebarUserRole" class="text-[11px] text-indigo-200/80 truncate">ผู้ดูแลระบบ</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="openPinModal()" title="ล็อกหน้าจอ / สลับผู้ใช้ด้วย PIN" class="text-xs font-bold text-indigo-200 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg transition">
-            PIN
-          </button>
-          <button onclick="logout()" class="text-xs font-semibold text-rose-300 hover:text-white hover:bg-rose-500/30 px-2 py-1.5 rounded-lg transition">
-            ออก
-          </button>
+          <button onclick="openPinModal()" class="text-xs font-bold text-indigo-200 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg transition">PIN</button>
+          <button onclick="logout()" class="text-xs font-semibold text-rose-300 hover:text-white hover:bg-rose-500/30 px-2 py-1.5 rounded-lg transition">ออก</button>
         </div>
       </div>
     </aside>
 
-    <!-- ===================================================================== -->
-    <!-- พื้นที่ทำงานหลัก (MAIN CONTENT WORKSPACE)                             -->
-    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE -->
     <main class="flex-1 p-5 md:p-8 max-w-7xl mx-auto w-full space-y-6">
 
-      <!-- Banner ด้านบนพร้อมการ์ตูนขวดยาขยับได้ -->
+      <!-- Top Banner -->
       <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
         <div class="z-10 space-y-1">
-          <span id="roleTagBanner" class="inline-block text-xs font-semibold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-            ยินดีต้อนรับสู่ห้องปฏิบัติการวิทยาศาสตร์
-          </span>
+          <span id="roleTagBanner" class="inline-block text-xs font-semibold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">ยินดีต้อนรับสู่ห้องปฏิบัติการวิทยาศาสตร์</span>
           <h2 id="pageHeaderTitle" class="text-2xl font-bold tracking-tight">คลังอุปกรณ์วิทยาศาสตร์</h2>
           <p id="pageHeaderDesc" class="text-xs sm:text-sm text-indigo-100">เลือกอุปกรณ์ที่ต้องการใส่ตะกร้า พร้อมบันทึกรูปถ่ายก่อนและหลังใช้งานทุกครั้ง</p>
         </div>
-
-        <!-- การ์ตูนขวดทดลอง 3 ขวดขยับได้ด้านขวาของแบนเนอร์ -->
         <div class="flex items-center gap-3 z-10 shrink-0">
           <svg class="w-24 h-24 animate-flask" viewBox="0 0 120 120">
             <circle class="bubble-1" cx="55" cy="25" r="3.5" fill="#fde047"/>
             <circle class="bubble-2" cx="66" cy="20" r="4.5" fill="#67e8f9"/>
-            <!-- ขวดทรงกลม -->
             <circle cx="60" cy="76" r="30" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="3"/>
             <rect x="52" y="32" width="16" height="18" rx="3" fill="rgba(255,255,255,0.25)" stroke="#ffffff" stroke-width="3"/>
             <g class="animate-liquid">
@@ -392,9 +345,8 @@
         </div>
       </div>
 
-      <!-- ==================== VIEW 1: อุปกรณ์ (EQUIPMENT) ==================== -->
+      <!-- VIEW 1: อุปกรณ์ -->
       <section id="equipmentView" class="space-y-5">
-        <!-- แถบค้นหาและหมวดหมู่สีสันสดใส -->
         <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex flex-col lg:flex-row gap-3 items-center justify-between">
           <div class="relative w-full lg:w-96">
             <input type="text" id="searchInput" onkeyup="filterEquipment()" placeholder="🔍 ค้นหาชื่ออุปกรณ์ หรือรหัสอุปกรณ์..."
@@ -408,14 +360,11 @@
             <button onclick="setCatFilter('ทั่วไป')" class="cat-pill bg-sky-50 text-sky-700 hover:bg-sky-100 px-4 py-2 rounded-2xl text-xs font-semibold transition">🔭 ทั่วไป</button>
           </div>
         </div>
-
-        <!-- ตารางการ์ดอุปกรณ์ -->
         <div id="equipmentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- ==================== VIEW 2: ตะกร้า (CART & BORROW FORM) ==================== -->
+      <!-- VIEW 2: ตะกร้า -->
       <section id="cartView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- รายการอุปกรณ์ในตะกร้า -->
         <div class="lg:col-span-7 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
           <div class="flex justify-between items-center border-b pb-3">
             <h3 class="font-bold text-lg text-slate-800">🛒 รายการอุปกรณ์ในตะกร้า</h3>
@@ -424,7 +373,6 @@
           <div id="cartItemsList" class="space-y-3"></div>
         </div>
 
-        <!-- ฟอร์มยืนยันการยืม + รูปถ่ายก่อนใช้งาน -->
         <div class="lg:col-span-5 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 h-fit">
           <h3 class="font-bold text-lg text-slate-800 border-b pb-3 mb-4">📝 รายละเอียดการยืม & รูปก่อนใช้</h3>
           <form onsubmit="submitCartBorrow(event)" class="space-y-4">
@@ -461,9 +409,8 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: ตรวจสอบ (INSPECT & RETURN) ==================== -->
+      <!-- VIEW 3: ตรวจสอบ -->
       <section id="inspectView" class="hidden space-y-6">
-        <!-- ส่วนที่ 1: สำหรับ Admin อนุมัติคำขอยืมและตรวจรับคืน -->
         <div id="adminInspectZone" class="hidden space-y-6">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white p-5 rounded-3xl shadow-md">
@@ -478,9 +425,9 @@
               <p class="text-xs opacity-90">รอตรวจรับคืน</p>
               <p id="statPendingVer" class="text-3xl font-bold mt-1">0</p>
             </div>
-            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-3xl shadow-md">
-              <p class="text-xs opacity-90">ตรวจรับสำเร็จแล้ว</p>
-              <p id="statCompleted" class="text-3xl font-bold mt-1">0</p>
+            <div class="bg-gradient-to-br from-rose-500 to-red-600 text-white p-5 rounded-3xl shadow-md">
+              <p class="text-xs opacity-90">อุปกรณ์ชำรุด/รอซ่อม</p>
+              <p id="statDamaged" class="text-3xl font-bold mt-1">0</p>
             </div>
           </div>
 
@@ -495,14 +442,13 @@
           </div>
         </div>
 
-        <!-- ส่วนที่ 2: สำหรับนักเรียนและคุณครู กดส่งคืนอุปกรณ์ที่กำลังใช้งาน -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
           <h3 class="font-bold text-base text-indigo-800 mb-4">🔬 อุปกรณ์ที่อยู่ระหว่างการยืม / รอตรวจสอบ</h3>
           <div id="activeUserLogsList" class="space-y-3"></div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 4: ประวัติ (HISTORY) ==================== -->
+      <!-- VIEW 4: ประวัติ -->
       <section id="historyView" class="hidden space-y-4">
         <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex flex-wrap justify-between items-center gap-3">
           <div>
@@ -515,14 +461,27 @@
             <option value="Approved_InUse">กำลังใช้งาน</option>
             <option value="Pending_Verify">รอตรวจรับคืน</option>
             <option value="Completed">คืนสำเร็จแล้ว</option>
+            <option value="Damaged">พบการชำรุด</option>
             <option value="Rejected">ไม่อนุมัติ</option>
           </select>
         </div>
         <div id="historyList" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== VIEW 5: จัดการ (MANAGE - ADMIN ONLY) ==================== -->
+      <!-- VIEW 5: จัดการ (ADMIN ONLY) -->
       <section id="manageView" class="hidden space-y-6">
+        <!-- บัญชีรายการอุปกรณ์ชำรุด/รอซ่อม -->
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-200">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-rose-700">⚠️ บัญชีอุปกรณ์ชำรุด / อยู่ระหว่างส่งซ่อม</h3>
+              <p class="text-xs text-slate-500">รายการที่ถูกหักออกจากสต็อกพร้อมใช้งานเนื่องจากพบความเสียหายตอนส่งคืน</p>
+            </div>
+          </div>
+          <div id="damageReportList" class="space-y-3"></div>
+        </div>
+
+        <!-- เพิ่มอุปกรณ์ใหม่ -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
           <h3 class="font-bold text-lg text-indigo-800 mb-4">➕ เพิ่มอุปกรณ์วิทยาศาสตร์ใหม่เข้าคลัง</h3>
           <form onsubmit="handleAddEquipment(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
@@ -541,6 +500,7 @@
           </form>
         </div>
 
+        <!-- ตารางสต็อกทั้งหมด -->
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
           <h3 class="font-bold text-lg text-slate-800 mb-4">📦 รายการอุปกรณ์ทั้งหมดในคลัง</h3>
           <div id="manageInventoryTable" class="overflow-x-auto"></div>
@@ -577,13 +537,50 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: ระบบ PIN ล็อกหน้าจอ / สลับบัญชีด่วนในห้องแล็บ                   -->
+  <!-- MODAL 2: แจ้งอุปกรณ์ชำรุด (ADMIN DAMAGE REPORT MODAL)                    -->
+  <!-- ======================================================================= -->
+  <div id="damageModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-rose-200">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg text-rose-600 flex items-center gap-2">⚠️ บันทึกแจ้งอุปกรณ์ชำรุด</h3>
+        <button onclick="closeModal('damageModal')" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+      </div>
+      <form onsubmit="submitDamageReport(event)" class="space-y-4">
+        <input type="hidden" id="dmgLogId">
+        <div class="bg-rose-50 p-3.5 rounded-2xl text-xs space-y-1">
+          <p class="text-rose-600 font-semibold">อุปกรณ์ที่พบความเสียหาย:</p>
+          <p id="dmgItemInfo" class="font-bold text-sm text-rose-900"></p>
+          <p id="dmgBorrowerInfo" class="text-rose-700"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">จำนวนที่ชำรุด / แตกหัก (ชิ้น)*</label>
+          <input type="number" id="dmgQtyInput" min="1" required class="w-full border border-slate-300 rounded-2xl px-4 py-2.5 text-sm font-bold text-rose-600">
+          <p class="text-[11px] text-slate-500 mt-1">*ส่วนที่เหลือที่สภาพปกติจะถูกคืนกลับเข้าสต็อกพร้อมใช้งานให้อัตโนมัติ</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดความเสียหาย / สาเหตุ*</label>
+          <textarea id="dmgReasonInput" rows="3" required placeholder="เช่น บีกเกอร์แตกร้าวบริเวณปากขวด / เลนส์กล้องเป็นรอย"
+            class="w-full border border-slate-300 rounded-2xl p-3 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('damageModal')" class="px-4 py-2.5 bg-slate-100 rounded-2xl text-sm">ยกเลิก</button>
+          <button type="submit" id="btnSubmitDamage" class="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-2xl text-sm font-semibold shadow">
+            บันทึกแจ้งชำรุด
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ระบบ PIN ล็อกหน้าจอ                                            -->
   <!-- ======================================================================= -->
   <div id="pinModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl logo-glow flex items-center justify-center text-white text-2xl font-bold">
-        🔐
-      </div>
+      <div class="w-14 h-14 mx-auto rounded-2xl logo-glow flex items-center justify-center text-white text-2xl font-bold">🔐</div>
       <div>
         <h3 class="font-bold text-lg text-slate-800">ระบบล็อกหน้าจอ PIN</h3>
         <p class="text-xs text-slate-500">กรอกรหัส PIN 4 หลักเพื่อปลดล็อกหรือสลับผู้ใช้งาน</p>
@@ -603,12 +600,13 @@
     // =========================================================================
     // *** วาง Web App URL (/exec) จากบัญชี @gmail.com ตรงนี้ ***
     // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzpBJSsZ5fkW6XTQT4ap5wrsZWGFlUGLhsxguPxSNvzPVXd8CaHlcA4HvpJFVQEb8AL/exec";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwY5rmhsw7GucwSEkb6ThATD5f5WfwiNTih36kUKZuZAvlmTZDASAnyAgveALsKBqA7/exec";
 
     let currentUser = null;
     let equipmentData = [];
     let myLogsData = [];
     let allLogsData = [];
+    let damageReportsData = [];
     let cart = [];
     let selectedCategory = "ALL";
 
@@ -617,7 +615,8 @@
       Approved_InUse: { label: "🔬 กำลังใช้งาน", cls: "bg-blue-100 text-blue-800" },
       Pending_Verify: { label: "📸 รอตรวจรับคืน", cls: "bg-purple-100 text-purple-800" },
       Completed: { label: "✅ คืนสำเร็จ", cls: "bg-emerald-100 text-emerald-800" },
-      Rejected: { label: "❌ ไม่อนุมัติ", cls: "bg-rose-100 text-rose-800" }
+      Damaged: { label: "⚠️ พบการชำรุด", cls: "bg-rose-100 text-rose-800" },
+      Rejected: { label: "❌ ไม่อนุมัติ", cls: "bg-slate-200 text-slate-700" }
     };
 
     const CAT_COLOR = {
@@ -635,7 +634,6 @@
       }
     };
 
-    // --- 1. Auth Tabs & RBAC Passcode ---
     function switchAuthTab(tab) {
       document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
       document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
@@ -709,7 +707,6 @@
       document.getElementById("dashboardSection").classList.add("hidden");
     }
 
-    // --- 2. Workspace & RBAC Setup ---
     function initWorkspace() {
       document.getElementById("authSection").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
@@ -720,7 +717,6 @@
       document.getElementById("sidebarAvatar").innerText = currentUser.fullName.charAt(0);
       document.getElementById("roleTagBanner").innerText = `สิทธิ์การใช้งาน: ${roleNameThai[currentUser.role]} (${currentUser.classDept})`;
 
-      // แสดงเมนู "จัดการ" และส่วนตรวจสอบของ Admin เฉพาะผู้ดูแลระบบ
       const isAdmin = currentUser.role === "Admin";
       document.getElementById("nav-manageView").classList.toggle("hidden", !isAdmin);
       document.getElementById("adminInspectZone").classList.toggle("hidden", !isAdmin);
@@ -743,14 +739,12 @@
       const titles = {
         equipmentView: ["คลังอุปกรณ์วิทยาศาสตร์", "ค้นหาและเพิ่มอุปกรณ์ลงตะกร้าเพื่อทำรายการยืม"],
         cartView: ["ตะกร้าอุปกรณ์ที่เลือก", "ตรวจสอบจำนวน กำหนดวันยืม-คืน และแนบรูปถ่ายก่อนใช้งาน"],
-        inspectView: ["ศูนย์ตรวจสอบและส่งคืนอุปกรณ์", "อนุมัติคำขอยืม แนบรูปหลังใช้ และตรวจรับคืนอุปกรณ์"],
+        inspectView: ["ศูนย์ตรวจสอบและส่งคืนอุปกรณ์", "อนุมัติคำขอยืม แนบรูปหลังใช้ ตรวจรับคืน และแจ้งอุปกรณ์ชำรุด"],
         historyView: ["ประวัติการยืม-คืนทั้งหมด", "เรียกดูบันทึกการยืมย้อนหลังพร้อมหลักฐานภาพถ่ายทุกครั้ง"],
-        manageView: ["จัดการคลังอุปกรณ์วิทยาศาสตร์", "เพิ่มรายการอุปกรณ์ใหม่และตรวจสอบจำนวนคงเหลือในระบบ"]
+        manageView: ["จัดการคลังอุปกรณ์ & รายงานชำรุด", "ติดตามอุปกรณ์ชำรุดส่งซ่อม และเพิ่มอุปกรณ์ใหม่เข้าคลัง"]
       };
       document.getElementById("pageHeaderTitle").innerText = titles[viewId][0];
       document.getElementById("pageHeaderDesc").innerText = titles[viewId][1];
-
-      // ปิด Sidebar บนมือถืออัตโนมัติ
       document.getElementById("appSidebar").classList.add("-translate-x-full");
     }
 
@@ -758,7 +752,6 @@
       document.getElementById("appSidebar").classList.toggle("-translate-x-full");
     }
 
-    // --- 3. Load & Render Data ---
     async function loadAllData() {
       const res = await callGAS({ action: "getData", userId: currentUser.userId, role: currentUser.role });
       if (res.status !== "success") return;
@@ -766,11 +759,15 @@
       equipmentData = res.equipment;
       myLogsData = res.myLogs;
       allLogsData = res.allLogs;
+      damageReportsData = res.damageReports || [];
 
       renderEquipment();
       renderInspectAndActive();
       renderHistory();
-      if (currentUser.role === "Admin") renderManageInventory();
+      if (currentUser.role === "Admin") {
+        renderManageInventory();
+        renderDamageReports();
+      }
     }
 
     function setCatFilter(cat) {
@@ -796,9 +793,7 @@
           <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-white px-3 py-1 rounded-full bg-gradient-to-r ${grad} shadow-sm">
-                  ${item.Category}
-                </span>
+                <span class="text-xs font-bold text-white px-3 py-1 rounded-full bg-gradient-to-r ${grad} shadow-sm">${item.Category}</span>
                 <span class="text-xs font-mono text-slate-400">${item.ItemID}</span>
               </div>
               <h3 class="font-bold text-base text-slate-800 mt-3 leading-snug">${item.Name}</h3>
@@ -826,16 +821,11 @@
       }).join("");
     }
 
-    // --- 4. Cart System (ตะกร้าอุปกรณ์) ---
     function addToCart(item) {
       const existing = cart.find(c => c.ItemID === item.ItemID);
       if (existing) {
-        if (existing.qty < item.AvailableQty) {
-          existing.qty += 1;
-        } else {
-          alert("เลือกครบจำนวนคงเหลือสูงสุดในคลังแล้ว");
-          return;
-        }
+        if (existing.qty < item.AvailableQty) existing.qty += 1;
+        else { alert("เลือกครบจำนวนคงเหลือสูงสุดในคลังแล้ว"); return; }
       } else {
         cart.push({ ...item, qty: 1 });
       }
@@ -846,18 +836,12 @@
       const idx = cart.findIndex(c => c.ItemID === itemId);
       if (idx === -1) return;
       const newQty = cart[idx].qty + delta;
-      if (newQty <= 0) {
-        cart.splice(idx, 1);
-      } else if (newQty <= cart[idx].AvailableQty) {
-        cart[idx].qty = newQty;
-      }
+      if (newQty <= 0) cart.splice(idx, 1);
+      else if (newQty <= cart[idx].AvailableQty) cart[idx].qty = newQty;
       updateCartUI();
     }
 
-    function clearCart() {
-      cart = [];
-      updateCartUI();
-    }
+    function clearCart() { cart = []; updateCartUI(); }
 
     function updateCartUI() {
       const badge = document.getElementById("cartBadge");
@@ -947,9 +931,7 @@
       }
     }
 
-    // --- 5. Inspect & Return ---
     function renderInspectAndActive() {
-      // รายการที่กำลังยืมของ User ปัจจุบัน
       const activeUser = myLogsData.filter(l => ["Pending_Approval", "Approved_InUse", "Pending_Verify"].includes(l.Status));
       document.getElementById("activeUserLogsList").innerHTML = activeUser.length ? activeUser.map(l => {
         const st = STATUS_BADGE[l.Status] || { label: l.Status, cls: "bg-slate-100" };
@@ -974,22 +956,25 @@
         `;
       }).join("") : `<p class="text-sm text-slate-400">ไม่มีรายการอุปกรณ์ที่กำลังยืมอยู่ในขณะนี้</p>`;
 
-      // สำหรับ Admin: แสดงสถิติและรายการรออนุมัติ / ตรวจรับคืน
       if (currentUser.role === "Admin") {
         const pendingApp = allLogsData.filter(l => l.Status === "Pending_Approval");
         const inUse = allLogsData.filter(l => l.Status === "Approved_InUse");
         const pendingVer = allLogsData.filter(l => l.Status === "Pending_Verify");
-        const completed = allLogsData.filter(l => l.Status === "Completed");
+        const activeDamages = damageReportsData.filter(d => d.Status === "Damaged_Pending");
 
         document.getElementById("statPendingApp").innerText = pendingApp.length;
         document.getElementById("statInUse").innerText = inUse.length;
         document.getElementById("statPendingVer").innerText = pendingVer.length;
-        document.getElementById("statCompleted").innerText = completed.length;
+        document.getElementById("statDamaged").innerText = activeDamages.length;
 
         const badgeCount = pendingApp.length + pendingVer.length;
         const inspectBadge = document.getElementById("inspectBadge");
         inspectBadge.innerText = badgeCount;
         inspectBadge.classList.toggle("hidden", badgeCount === 0);
+
+        const dmgBadge = document.getElementById("damageBadge");
+        dmgBadge.innerText = activeDamages.length;
+        dmgBadge.classList.toggle("hidden", activeDamages.length === 0);
 
         document.getElementById("adminPendingApproval").innerHTML = pendingApp.length ? pendingApp.map(l => `
           <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
@@ -1000,14 +985,15 @@
               <a href="${l.BeforeImgURL}" target="_blank" class="inline-block text-xs text-blue-600 font-semibold underline">📷 เปิดดูรูปก่อนใช้งาน</a>
             </div>
             <div class="flex gap-2">
-              <button onclick="adminApprove('${l.LogID}')" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">✅ อนุมัติ</button>
-              <button onclick="adminReject('${l.LogID}')" class="bg-rose-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">❌ ปฏิเสธ</button>
+              <button onclick="adminApprove('${l.LogID}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">✅ อนุมัติ</button>
+              <button onclick="adminReject('${l.LogID}')" class="bg-rose-500 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">❌ ปฏิเสธ</button>
             </div>
           </div>
         `).join("") : `<p class="text-sm text-slate-400">ไม่มีคำขอรออนุมัติ</p>`;
 
+        // เพิ่มปุ่ม "⚠️ แจ้งชำรุด" คู่กับปุ่ม "🛡️ ยืนยันรับคืน"
         document.getElementById("adminPendingVerify").innerHTML = pendingVer.length ? pendingVer.map(l => `
-          <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div class="space-y-1">
               <p class="font-bold text-sm">${l.UserName} (${l.Role}) • คืน: ${l.ItemName} (x${l.Qty})</p>
               <div class="flex gap-4 text-xs pt-1">
@@ -1015,9 +1001,14 @@
                 <a href="${l.AfterImgURL}" target="_blank" class="text-emerald-700 font-semibold underline">2️⃣ รูปหลังใช้</a>
               </div>
             </div>
-            <button onclick="adminVerifyReturn('${l.LogID}')" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow">
-              🛡️ ยืนยันสภาพสมบูรณ์และรับคืน
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="adminVerifyReturn('${l.LogID}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
+                🛡️ สภาพสมบูรณ์ / รับคืน
+              </button>
+              <button onclick='openDamageModal(${JSON.stringify(l)})' class="bg-rose-500 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow">
+                ⚠️ แจ้งอุปกรณ์ชำรุด
+              </button>
+            </div>
           </div>
         `).join("") : `<p class="text-sm text-slate-400">ไม่มีรายการรอตรวจรับคืน</p>`;
       }
@@ -1049,6 +1040,79 @@
       loadAllData();
     }
 
+    // --- ระบบแจ้งอุปกรณ์ชำรุด (Damage Modal & Resolve) ---
+    function openDamageModal(log) {
+      document.getElementById("dmgLogId").value = log.LogID;
+      document.getElementById("dmgItemInfo").innerText = `${log.ItemName} (ยืมไปทั้งหมด ${log.Qty} ชิ้น)`;
+      document.getElementById("dmgBorrowerInfo").innerText = `ผู้ยืม: ${log.UserName} (${log.Role})`;
+      const qtyInput = document.getElementById("dmgQtyInput");
+      qtyInput.max = log.Qty;
+      qtyInput.value = 1;
+      document.getElementById("dmgReasonInput").value = "";
+      document.getElementById("damageModal").classList.remove("hidden");
+    }
+
+    async function submitDamageReport(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitDamage");
+      btn.disabled = true; btn.innerText = "กำลังบันทึกข้อมูล...";
+
+      const res = await callGAS({
+        action: "reportDamage",
+        logId: document.getElementById("dmgLogId").value,
+        damagedQty: document.getElementById("dmgQtyInput").value,
+        reason: document.getElementById("dmgReasonInput").value
+      });
+
+      btn.disabled = false; btn.innerText = "บันทึกแจ้งชำรุด";
+      alert(res.message);
+      if (res.status === "success") {
+        closeModal("damageModal");
+        loadAllData();
+      }
+    }
+
+    function renderDamageReports() {
+      const container = document.getElementById("damageReportList");
+      if (!damageReportsData.length) {
+        container.innerHTML = `<p class="text-sm text-slate-400">ยังไม่มีรายการอุปกรณ์ชำรุดในระบบ</p>`;
+        return;
+      }
+
+      container.innerHTML = damageReportsData.map(d => {
+        const isPending = d.Status === "Damaged_Pending";
+        return `
+          <div class="p-4 rounded-2xl border ${isPending ? 'bg-rose-50/40 border-rose-200' : 'bg-slate-50 border-slate-200'} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm text-slate-800">${d.ItemName}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isPending ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                  ${isPending ? `⚠️ ชำรุด ${d.DamagedQty} ชิ้น (รอซ่อม)` : `✅ ซ่อม/คืนสต็อกแล้ว (${d.DamagedQty} ชิ้น)`}
+                </span>
+              </div>
+              <p class="text-xs text-slate-600">ผู้ทำชำรุด: <b>${d.BorrowerName}</b> • วันที่แจ้ง: ${d.ReportedDate}</p>
+              <p class="text-xs text-rose-700 font-medium">สาเหตุ: ${d.Reason}</p>
+              <div class="flex gap-3 text-xs pt-1">
+                ${d.BeforeImgURL ? `<a href="${d.BeforeImgURL}" target="_blank" class="text-blue-600 underline">🖼️ รูปก่อนใช้</a>` : ""}
+                ${d.AfterImgURL ? `<a href="${d.AfterImgURL}" target="_blank" class="text-rose-600 underline">🖼️ รูปหลักฐานหลังใช้</a>` : ""}
+              </div>
+            </div>
+            ${isPending ? `
+              <button onclick="resolveDamage('${d.DamageID}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shrink-0 shadow">
+                🔧 ซ่อมเสร็จ / คืนเข้าคลัง
+              </button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function resolveDamage(damageId) {
+      if (!confirm("ยืนยันว่าซ่อมแซมหรือจัดซื้อทดแทนเรียบร้อยแล้ว และต้องการบวกจำนวนกลับเข้าคลัง?")) return;
+      const res = await callGAS({ action: "resolveDamage", damageId });
+      alert(res.message);
+      loadAllData();
+    }
+
     async function adminApprove(logId) {
       if (!confirm("ยืนยันอนุมัติคำขอยืมรายการนี้?")) return;
       const res = await callGAS({ action: "approveBorrow", logId });
@@ -1072,7 +1136,6 @@
       loadAllData();
     }
 
-    // --- 6. History & Manage ---
     function renderHistory() {
       const filter = document.getElementById("historyStatusFilter").value;
       const source = currentUser.role === "Admin" ? allLogsData : myLogsData;
@@ -1090,6 +1153,7 @@
               </div>
               <p class="text-xs text-slate-500">ยืม: ${l.BorrowDate} | กำหนดคืน: ${l.ReturnDueDate} ${l.ActualReturnDate ? `| คืนจริง: ${l.ActualReturnDate}` : ""}</p>
               <p class="text-xs text-slate-500">วัตถุประสงค์: ${l.Note}</p>
+              ${l.AdminNote ? `<p class="text-xs text-rose-600 font-medium">หมายเหตุผู้ดูแล: ${l.AdminNote}</p>` : ""}
             </div>
             <div class="flex gap-3 text-xs font-semibold shrink-0">
               ${l.BeforeImgURL ? `<a href="${l.BeforeImgURL}" target="_blank" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100">🖼️ ก่อนใช้</a>` : ""}
@@ -1109,7 +1173,7 @@
               <th class="py-3 px-2">ชื่ออุปกรณ์</th>
               <th class="py-3 px-2">หมวดหมู่</th>
               <th class="py-3 px-2">ที่เก็บ</th>
-              <th class="py-3 px-2 text-right">คงเหลือ / ทั้งหมด</th>
+              <th class="py-3 px-2 text-right">พร้อมยืม / ทั้งหมด</th>
             </tr>
           </thead>
           <tbody class="divide-y">
@@ -1141,7 +1205,6 @@
       loadAllData();
     }
 
-    // --- 7. PIN Lock / Switch Feature ---
     function openPinModal() {
       document.getElementById("pinInput").value = "";
       document.getElementById("pinModal").classList.remove("hidden");
@@ -1162,7 +1225,6 @@
       }
     }
 
-    // --- Utilities ---
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function previewImage(input, imgId) {
@@ -1203,7 +1265,7 @@
         });
         return await response.json();
       } catch (err) {
-        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบ Web App URL (/exec) จากบัญชี @gmail.com: " + err.message);
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบ Web App URL (/exec): " + err.message);
         return { status: "error", message: err.message };
       }
     }
